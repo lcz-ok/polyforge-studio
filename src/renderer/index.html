@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="neon">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PolyForge 1.0 — AI Build Studio</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <svg class="svg-definitions" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-cube" viewBox="0 0 24 24"><path d="m12 2 8.5 5v10L12 22l-8.5-5V7L12 2Z"/><path d="m3.5 7 8.5 5 8.5-5M12 12v10M7.8 4.5l8.5 5v5"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 6a2 2 0 0 1 2-2h5l2 3h7a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><path d="m8 9-4 3 4 3M16 9l4 3-4 3M14 5l-4 14"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1-2.8 2.8-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.6v.2h-4V21a1.7 1.7 0 0 0-1-1.6 1.7 1.7 0 0 0-1.9.3l-.1.1L4.2 17l.1-.1a1.7 1.7 0 0 0 .3-1.9A1.7 1.7 0 0 0 3 14H2.8v-4H3a1.7 1.7 0 0 0 1.6-1 1.7 1.7 0 0 0-.3-1.9L4.2 7 7 4.2l.1.1a1.7 1.7 0 0 0 1.9.3A1.7 1.7 0 0 0 10 3v-.2h4V3a1.7 1.7 0 0 0 1 1.6 1.7 1.7 0 0 0 1.9-.3l.1-.1L19.8 7l-.1.1a1.7 1.7 0 0 0-.3 1.9 1.7 1.7 0 0 0 1.6 1h.2v4H21a1.7 1.7 0 0 0-1.6 1Z"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-windows" viewBox="0 0 24 24"><path d="m3 5 8-1v8H3ZM13 3.8 21 3v9h-8ZM3 14h8v8l-8-1ZM13 14h8v9l-8-.8Z"/></symbol>
+    <symbol id="i-android" viewBox="0 0 24 24"><path d="m7 4-2-2M17 4l2-2M6 9h12v9a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2ZM4 10v7M20 10v7M9 20v2M15 20v2M6 9a6 6 0 0 1 12 0Z"/><path d="M9 6h.01M15 6h.01"/></symbol>
+    <symbol id="i-chip" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3M10 10h4v4h-4z"/></symbol>
+    <symbol id="i-terminal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3M13 15h4"/></symbol>
+    <symbol id="i-github" viewBox="0 0 24 24"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3.3-.4 6.8-1.6 6.8-7.4A5.8 5.8 0 0 0 19.3 3 5.4 5.4 0 0 0 19.1 0S17.9-.4 15 1.6a13.4 13.4 0 0 0-7 0C5.1-.4 3.9 0 3.9 0a5.4 5.4 0 0 0-.2 3A5.8 5.8 0 0 0 2.2 7c0 5.8 3.5 7 6.8 7.4A4.8 4.8 0 0 0 8 18v4M8 19c-3 .9-3-1.5-4-2"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 7v5h-5M4 17v-5h5M6.1 8a7 7 0 0 1 11.5-2.6L20 8M4 16l2.4 2.6A7 7 0 0 0 17.9 16"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="m8 5 11 7-11 7Z"/></symbol>
+    <symbol id="i-stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="1"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V3M7 8l5-5 5 5M4 14v6a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-6"/></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 3h7v7M10 14 21 3M21 14v6a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h6"/></symbol>
+    <symbol id="i-package" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5ZM3 8v9l9 5 9-5V8M12 13v9"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14M10 11v6M14 11v6"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="m12 2 1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8L12 2ZM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16Z"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-save" viewBox="0 0 24 24"><path d="M5 3h12l4 4v14H3V3h2Z"/><path d="M7 3v6h9V3M7 21v-8h10v8"/></symbol>
+    <symbol id="i-scan" viewBox="0 0 24 24"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><path d="M8 9h8M8 12h8M8 15h5"/></symbol>
+  </svg>
+
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark"><img src="../../assets/icon.png" alt=""></div>
+        <div><strong>POLYFORGE <em>1.0</em></strong><span data-i18n="app.tagline">AI 多语言构建工作室</span></div>
+      </div>
+      <div class="flow-steps" aria-label="Workflow">
+        <span class="flow-step active"><b>01</b><span data-i18n="nav.source">源码</span></span><i></i>
+        <span class="flow-step"><b>02</b><span data-i18n="nav.configure">创造</span></span><i></i>
+        <span class="flow-step"><b>03</b><span data-i18n="nav.deliver">交付</span></span>
+      </div>
+      <div class="topbar-actions">
+        <span class="local-badge"><i></i><span data-i18n="app.local">本地运行</span></span>
+        <button class="ai-top-button" id="top-ai"><svg><use href="#i-spark"/></svg><span>AI</span></button>
+        <button class="icon-button" id="settings-button" data-i18n-title="action.settings" title="设置"><svg><use href="#i-settings"/></svg></button>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <aside class="panel source-panel">
+        <div class="panel-heading"><div><span class="eyebrow" data-i18n="source.eyebrow">01 / 项目源码</span><h2 data-i18n="source.title">从这里开始</h2></div><button class="icon-button subtle hidden" id="clear-project" data-i18n-title="source.clear" title="移除项目"><svg><use href="#i-trash"/></svg></button></div>
+        <p class="panel-description" data-i18n="source.subtitle">新建项目、导入已有代码，然后在应用内直接创作。</p>
+        <div class="import-actions">
+          <button class="import-card" id="input-code"><svg><use href="#i-plus"/></svg><span><strong data-i18n="import.code">新建项目</strong><small>PYTHON · C++ · WEB · GO · RUST · C#</small></span><svg class="trailing"><use href="#i-arrow"/></svg></button>
+          <button class="import-card" id="import-folder"><svg><use href="#i-folder"/></svg><span><strong data-i18n="import.folder">导入工程</strong><small data-i18n="import.folderHint">选择整个项目文件夹</small></span><svg class="trailing"><use href="#i-arrow"/></svg></button>
+          <button class="import-card" id="import-file"><svg><use href="#i-file"/></svg><span><strong data-i18n="import.file">导入启动文件</strong><small>PY · C · CPP · HTML · GO · RS · CS</small></span><svg class="trailing"><use href="#i-arrow"/></svg></button>
+          <button class="import-card" id="import-package"><svg><use href="#i-package"/></svg><span><strong data-i18n="import.package">导入构建包</strong><small data-i18n="import.packageHint">手机端导出的 Windows 构建包</small></span><svg class="trailing"><use href="#i-arrow"/></svg></button>
+          <button class="import-card" id="import-sources"><svg><use href="#i-code"/></svg><span><strong data-i18n="import.sources">导入反编译源码</strong><small data-i18n="import.sourcesHint">JADX / ILSPY 导出的 ZIP、JSON 或文件</small></span><svg class="trailing"><use href="#i-arrow"/></svg></button>
+        </div>
+        <div id="project-details" class="project-details hidden">
+          <div class="project-identity"><span class="language-icon" id="language-icon">WEB</span><div><strong id="project-name"></strong><span id="project-root"></span></div></div>
+          <div class="detection hidden" id="project-detection">
+            <div class="detection-heading"><span data-i18n="detect.title">语言构成</span><span id="detection-verdict"></span></div>
+            <div class="detection-bar" id="detection-bar"></div>
+            <div class="detection-legend" id="detection-legend"></div>
+            <div class="detection-chips" id="detection-frameworks"></div>
+          </div>
+          <div class="file-heading"><span data-i18n="project.files">工程文件</span><span class="file-heading-actions"><span id="file-count">0</span><button class="icon-button subtle" id="new-file" data-i18n-title="editor.newFile" title="新建文件"><svg><use href="#i-plus"/></svg></button></span></div>
+          <p class="entry-hint" data-i18n="project.entryHint">点击文件编辑；在编辑器中将其设为启动文件。</p>
+          <div class="file-list" id="file-list"></div>
+        </div>
+        <div class="source-footnote"><svg><use href="#i-check"/></svg><span data-i18n="source.privacy">源码默认仅在此电脑处理</span></div>
+      </aside>
+
+      <section class="panel configure-panel">
+        <div class="studio-heading"><div><span class="eyebrow" data-i18n="studio.eyebrow">02 / 创作空间</span><h2 data-i18n="studio.title">编写、辅助、构建</h2></div><span class="project-chip hidden" id="project-language"></span></div>
+        <div class="studio-tabs" role="tablist">
+          <button class="selected" data-studio-view="build" type="button"><svg><use href="#i-package"/></svg><span data-i18n="studio.build">构建</span></button>
+          <button data-studio-view="code" type="button"><svg><use href="#i-code"/></svg><span data-i18n="studio.code">代码</span></button>
+          <button data-studio-view="ai" type="button"><svg><use href="#i-spark"/></svg><span>AI</span></button>
+          <button data-studio-view="pe" type="button"><svg><use href="#i-scan"/></svg><span data-i18n="studio.pe">PE 分析</span></button>
+        </div>
+
+        <div id="build-view" class="studio-view">
+          <div class="empty-configuration" id="empty-configuration"><div class="empty-visual"><svg><use href="#i-cube"/></svg><span></span><span></span></div><h3 data-i18n="empty.title">先选择一个项目</h3><p data-i18n="empty.description">识别 7 类真实构建工具链，也可编辑更多文本语言。</p><button class="text-button" id="empty-import"><span data-i18n="empty.action">浏览本地项目</span><svg><use href="#i-arrow"/></svg></button></div>
+          <div id="configuration" class="configuration hidden">
+            <div class="field-group"><label for="app-name" data-i18n="config.appName">应用名称</label><input id="app-name" maxlength="80" autocomplete="off" data-i18n-placeholder="config.appNamePlaceholder" placeholder="我的应用"><label class="entry-display"><span data-i18n="config.entry">启动文件</span><code id="selected-entry"></code></label></div>
+            <fieldset class="field-group target-group"><legend data-i18n="config.target">目标平台</legend><div class="target-options">
+              <button class="target-card selected" data-target="exe" type="button"><span class="target-icon"><svg><use href="#i-windows"/></svg></span><span class="target-copy"><strong data-i18n="target.exe">Windows EXE</strong><small data-i18n="target.exeDesc">本机编译 · x64</small></span><span class="radio-mark"></span></button>
+              <button class="target-card" data-target="apk" type="button"><span class="target-icon"><svg><use href="#i-android"/></svg></span><span class="target-copy"><strong data-i18n="target.apk">Android APK</strong><small data-i18n="target.apkDesc">静态 Web · 自动签名 Release</small></span><span class="radio-mark"></span></button>
+            </div></fieldset>
+            <div class="compatibility" id="compatibility"><span class="compatibility-dot"></span><p id="compatibility-text"></p></div>
+            <section class="toolchain-section"><div class="section-title"><span><svg><use href="#i-chip"/></svg><strong data-i18n="tools.title">本机工具链</strong></span><button class="icon-button subtle" id="refresh-tools" data-i18n-title="tools.refresh" title="重新检测"><svg><use href="#i-refresh"/></svg></button></div><div id="toolchain-list" class="toolchain-list"><div class="tool-loading" data-i18n="tools.checking">正在检测…</div></div></section>
+            <div class="build-actions"><button class="primary-button build-button" id="build-button"><svg><use href="#i-play"/></svg><span data-i18n="build.start">开始构建</span><kbd>↵</kbd></button><button class="secondary-button hidden" id="cancel-build"><svg><use href="#i-stop"/></svg><span data-i18n="build.cancel">取消构建</span></button><p data-i18n="build.note">真实调用本机编译器；Windows EXE 只能在 Windows 上构建。</p></div>
+          </div>
+        </div>
+
+        <div id="code-view" class="studio-view editor-layout hidden">
+          <div class="editor-toolbar"><div class="editor-file"><svg><use href="#i-code"/></svg><strong id="editor-file-name" data-i18n="editor.none">未打开文件</strong><span id="editor-language"></span></div><button class="secondary-button compact" id="set-entry-button" disabled><svg><use href="#i-play"/></svg><span data-i18n="editor.setEntry">设为启动文件</span></button></div>
+          <div class="new-file-form hidden" id="new-file-form"><input id="new-file-name" maxlength="180" data-i18n-placeholder="editor.fileNamePlaceholder" placeholder="src/example.js" autocomplete="off"><button class="primary-button compact" id="create-file" data-i18n="editor.create">创建</button><button class="icon-button" id="cancel-new-file"><svg><use href="#i-close"/></svg></button></div>
+          <textarea id="project-editor" class="project-editor" spellcheck="false" disabled data-i18n-placeholder="editor.placeholder"></textarea>
+          <div class="editor-footer"><span id="editor-status" data-i18n="editor.saved">已保存</span><div><button class="secondary-button compact danger-text" id="delete-file" disabled><svg><use href="#i-trash"/></svg><span data-i18n="editor.delete">删除</span></button><button class="primary-button compact" id="save-file" disabled><svg><use href="#i-save"/></svg><span data-i18n="editor.save">保存</span><kbd>Ctrl S</kbd></button></div></div>
+        </div>
+
+        <div id="ai-view" class="studio-view ai-layout hidden">
+          <div class="ai-hero"><svg><use href="#i-spark"/></svg><div><strong data-i18n="ai.title">AI 编程搭档</strong><p data-i18n="ai.subtitle">你决定发送什么、生成什么，以及何时应用。</p></div></div>
+          <details class="ai-settings"><summary data-i18n="ai.settings">API 设置与安全</summary><div class="ai-settings-grid"><label><span data-i18n="ai.endpoint">OpenAI 兼容 API 地址</span><input id="ai-base-url" value="https://api.openai.com/v1" autocomplete="off"></label><label><span data-i18n="ai.model">模型</span><input id="ai-model" value="gpt-4o-mini" autocomplete="off"></label><label><span data-i18n="ai.key">API 密钥</span><input id="ai-key" type="password" autocomplete="off" data-i18n-placeholder="ai.keyPlaceholder" placeholder="留空以保留已保存密钥"></label><div class="ai-settings-actions"><button class="secondary-button compact" id="clear-ai-key" data-i18n="ai.clearKey">清除密钥</button><button class="primary-button compact" id="save-ai-settings" data-i18n="ai.saveSettings">安全保存设置</button></div></div><p id="ai-security-status" data-i18n="ai.security">密钥由操作系统安全存储加密，不会写入项目或日志。</p></details>
+          <label class="ai-prompt-label"><span data-i18n="ai.context">上下文：当前文件（未选择时使用启动文件）</span><textarea id="ai-prompt" maxlength="12000" data-i18n-placeholder="ai.promptPlaceholder" placeholder="例如：为这个页面增加深色模式切换，并返回需要修改的完整文件。"></textarea></label>
+          <button class="primary-button ai-generate" id="generate-ai"><svg><use href="#i-spark"/></svg><span data-i18n="ai.generate">生成变更预览</span></button>
+          <div class="ai-preview hidden" id="ai-preview"><div class="section-title"><span><svg><use href="#i-code"/></svg><strong data-i18n="ai.preview">待审查变更</strong></span><span id="ai-preview-count"></span></div><p id="ai-summary"></p><div class="ai-preview-code" id="ai-preview-code"></div><button class="primary-button" id="apply-ai"><svg><use href="#i-check"/></svg><span data-i18n="ai.apply">应用已审查变更</span></button></div>
+        </div>
+
+        <div id="pe-view" class="studio-view pe-layout hidden">
+          <div class="pe-hero"><svg><use href="#i-scan"/></svg><div><strong data-i18n="pe.title">逆向实验室（只读）</strong><p data-i18n="pe.subtitle">识别 EXE / DLL / APK / DEX / .NET / ELF 等格式，解析 PE 结构、DEX 与 .NET 元数据、字符串和哈希，并还原签名级源码桩。不执行、不修改、不脱壳、不上传。</p></div></div>
+          <div class="pe-actions"><button class="primary-button" id="pe-choose"><svg><use href="#i-upload"/></svg><span data-i18n="pe.choose">选择要分析的文件</span></button><span class="pe-limit" data-i18n="pe.limit">单个文件上限 256 MiB。</span></div>
+          <div class="pe-empty" id="pe-empty"><p data-i18n="pe.empty">选择一个可执行文件、安装包或库，查看它的静态结构。</p></div>
+          <div class="pe-report hidden" id="pe-report"></div>
+        </div>
+      </section>
+
+      <aside class="panel delivery-panel">
+        <div class="panel-heading"><div><span class="eyebrow" data-i18n="output.eyebrow">03 / 构建与发布</span><h2 data-i18n="output.title">交付你的应用</h2></div><span class="status-pill" id="build-status" data-i18n="status.idle">等待中</span></div>
+        <section class="console-section"><div class="section-title"><span><svg><use href="#i-terminal"/></svg><strong data-i18n="console.title">实时日志</strong></span><span class="console-indicator"><i></i>STDOUT</span></div><div class="console" id="build-console"><div class="console-empty"><span>$</span><p data-i18n="console.empty">构建命令和输出会显示在这里。</p></div></div></section>
+        <section class="artifact-card hidden" id="artifact-card"><div class="artifact-icon"><svg><use href="#i-package"/></svg></div><div class="artifact-copy"><span data-i18n="artifact.ready">构建完成</span><strong id="artifact-name"></strong><small id="artifact-size"></small></div><button class="icon-button" id="reveal-artifact" data-i18n-title="artifact.reveal" title="打开所在文件夹"><svg><use href="#i-external"/></svg></button></section>
+        <section class="publish-section"><div class="section-title publish-title"><span><svg><use href="#i-github"/></svg><strong>GitHub</strong></span><button class="connection-status" id="github-connection"><i></i><span data-i18n="github.checking">检查连接</span></button></div><p class="security-note" data-i18n="github.security">使用 GitHub CLI 安全登录；本应用不接收或保存访问令牌。</p><div class="publish-fields"><label><span data-i18n="github.repository">仓库名称</span><input id="repository-name" maxlength="100" autocomplete="off" value="my-app"></label><label><span data-i18n="github.visibility">可见性</span><select id="repository-visibility"><option value="private" data-i18n="github.private">私有</option><option value="public" data-i18n="github.public">公开</option></select></label></div><label class="checkbox-row"><input type="checkbox" id="include-artifact" disabled><span data-i18n="github.includeArtifact">同时创建 Release 并上传构建产物</span></label><button class="secondary-button publish-button" id="publish-button"><svg><use href="#i-upload"/></svg><span data-i18n="github.publish">发布到 GitHub</span></button><button class="text-button login-help" id="github-login-help"><span data-i18n="github.loginHelp">如何登录 GitHub CLI？</span><svg><use href="#i-external"/></svg></button><div class="publish-log hidden" id="publish-log"></div><div class="publish-result hidden" id="publish-result"></div></section>
+      </aside>
+    </main>
+    <footer class="statusbar"><span>POLYFORGE / 1.0.0</span><span data-i18n="footer.honest">真实构建 · 安全 AI · 本机源码</span><span id="footer-language">中文 / ZH</span></footer>
+  </div>
+
+  <div class="overlay" id="onboarding" role="dialog" aria-modal="true" aria-labelledby="welcome-title"><div class="welcome-card"><button class="icon-button welcome-close hidden" id="close-settings" data-i18n-title="action.close" title="关闭"><svg><use href="#i-close"/></svg></button><div class="welcome-brand"><div class="brand-mark large"><img src="../../assets/icon.png" alt=""></div><span>POLYFORGE 1.0</span><small>AI BUILD STUDIO</small></div><div class="welcome-copy"><span class="eyebrow" data-i18n="welcome.eyebrow">欢迎使用</span><h1 id="welcome-title" data-i18n="welcome.title">让想法，成为应用。</h1><p data-i18n="welcome.subtitle">先按你的方式设置工作室。之后可以随时更改。</p></div><div class="preference-section"><div class="preference-label"><span>01</span><strong data-i18n="welcome.language">选择语言 / Language</strong></div><div class="language-options"><button data-language-choice="zh" class="preference-option selected"><strong>简体中文</strong><small>中文界面</small><span class="radio-mark"></span></button><button data-language-choice="en" class="preference-option"><strong>English</strong><small>English interface</small><span class="radio-mark"></span></button></div></div><div class="preference-section"><div class="preference-label"><span>02</span><strong data-i18n="welcome.theme">选择界面风格</strong></div><div class="theme-options"><button data-theme-choice="neon" class="theme-option selected"><div class="theme-preview neon-preview"><span></span><span></span><span></span><i></i></div><div><strong data-i18n="theme.neon">炫酷</strong><small data-i18n="theme.neonDesc">深色、霓虹与动感</small><span class="radio-mark"></span></div></button><button data-theme-choice="simple" class="theme-option"><div class="theme-preview simple-preview"><span></span><span></span><span></span><i></i></div><div><strong data-i18n="theme.simple">简洁</strong><small data-i18n="theme.simpleDesc">明亮、克制与清晰</small><span class="radio-mark"></span></div></button></div></div><button class="primary-button welcome-submit" id="finish-onboarding"><span data-i18n="welcome.enter">进入工作室</span><svg><use href="#i-arrow"/></svg></button><p class="welcome-note" data-i18n="welcome.note">无需 PolyForge 账户 · AI 仅在你点击生成时发送当前文件</p></div></div>
+
+  <div class="overlay hidden" id="code-modal" role="dialog" aria-modal="true" aria-labelledby="code-title"><div class="code-card new-project-card"><div class="modal-heading"><div><span class="eyebrow" data-i18n="code.eyebrow">新项目</span><h2 id="code-title" data-i18n="code.title">从可运行模板开始</h2></div><button class="icon-button" id="close-code" data-i18n-title="action.close" title="关闭"><svg><use href="#i-close"/></svg></button></div><p data-i18n="code.description">选择语言与父文件夹，PolyForge 会创建完整项目并立即打开编辑器。</p><label class="field-group"><span data-i18n="code.appName">应用名称</span><input id="new-project-name" value="My PolyForge App" maxlength="80" autocomplete="off"></label><label class="field-group"><span data-i18n="code.language">项目语言</span><select id="new-project-language"><option value="web">HTML / CSS / JavaScript</option><option value="python">Python</option><option value="cpp">C++</option><option value="c">C</option><option value="go">Go</option><option value="rust">Rust</option><option value="csharp">C# / .NET</option></select></label><div class="template-note" id="template-note" data-i18n="code.note">生成后可自由增删文件；构建仍使用对应的本机工具链。</div><div class="modal-actions"><button class="secondary-button" id="cancel-code" data-i18n="action.cancel">取消</button><button class="primary-button" id="save-code"><svg><use href="#i-plus"/></svg><span data-i18n="code.save">选择位置并创建</span></button></div></div></div>
+
+  <div class="toast hidden" id="toast" role="status"><span id="toast-icon"></span><p id="toast-message"></p><button class="icon-button" id="close-toast"><svg><use href="#i-close"/></svg></button></div>
+  <script src="i18n.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application
+        android:allowBackup="true"
+        android:label="PolyForge_Android_Label_Placeholder_7F3A9C_0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_RESERVED"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.PolyForgeWeb">
+        <activity
+            android:name="studio.polyforge.web.MainActivity"
+            android:configChanges="keyboard|keyboardHidden|orientation|screenSize"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>

@@ -1,0 +1,67 @@
+{
+  "name": "polyforge-studio",
+  "version": "1.0.0",
+  "description": "AI-assisted, multilingual desktop build studio with a read-only PE lab",
+  "author": "PolyForge Contributors",
+  "desktopName": "PolyForge",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "overrides": {
+    "tar": "8.1.7"
+  },
+  "main": "src/main/main.js",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron .",
+    "test": "node --test tests/*.test.js",
+    "check": "node --check src/main/main.js && node --check src/main/build.js && node --check src/main/project.js && node --check src/main/package.js && node --check src/main/pe.js && node --check src/main/ai.js && node --check src/main/publish.js && node --check src/main/signing.js && node --check src/main/zip.js && node --check src/main/dex.js && node --check src/main/dotnet.js && node --check src/main/magic.js && node --check src/main/binary.js && node --check src/main/detect.js && node --check src/main/sources.js && node --check src/renderer/app.js && node --check src/renderer/i18n.js",
+    "pack": "electron-builder --dir",
+    "dist": "electron-builder",
+    "dist:win": "electron-builder --win nsis",
+    "dist:win:portable": "electron-builder --win zip"
+  },
+  "dependencies": {
+    "cross-spawn": "^7.0.6"
+  },
+  "devDependencies": {
+    "electron": "^45.7.0",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "studio.polyforge.desktop",
+    "productName": "PolyForge",
+    "files": [
+      "src/**/*",
+      "assets/icon.png",
+      "package.json"
+    ],
+    "asar": true,
+    "win": {
+      "icon": "assets/icon.ico",
+      "target": [
+        "nsis"
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    },
+    "linux": {
+      "icon": "assets/icon.png",
+      "syncDesktopName": true,
+      "target": [
+        "AppImage"
+      ],
+      "category": "Development"
+    },
+    "mac": {
+      "target": [
+        "dmg"
+      ],
+      "category": "public.app-category.developer-tools"
+    }
+  }
+}

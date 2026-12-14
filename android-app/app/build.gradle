@@ -1,0 +1,80 @@
+plugins {
+    id "com.android.application"
+}
+
+def releaseStore = System.getenv("POLYFORGE_KEYSTORE")
+def releaseStorePassword = System.getenv("POLYFORGE_STORE_PASSWORD")
+def releaseAlias = System.getenv("POLYFORGE_KEY_ALIAS")
+def releaseKeyPassword = System.getenv("POLYFORGE_KEY_PASSWORD")
+def hasReleaseSigning = releaseStore && releaseStorePassword && releaseAlias && releaseKeyPassword
+
+android {
+    namespace "studio.polyforge.android"
+    compileSdk 35
+
+    defaultConfig {
+        applicationId "studio.polyforge.android"
+        minSdk 26
+        targetSdk 35
+        versionCode 1
+        versionName "1.0.0"
+    }
+
+    signingConfigs {
+        if (hasReleaseSigning) {
+            release {
+                storeFile file(releaseStore)
+                storePassword releaseStorePassword
+                keyAlias releaseAlias
+                keyPassword releaseKeyPassword
+                enableV1Signing false
+                enableV2Signing true
+                enableV3Signing true
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            if (hasReleaseSigning) {
+                signingConfig signingConfigs.release
+            }
+        }
+    }
+
+    sourceSets {
+        main.assets.srcDir("${buildDir}/generated/polyforge-assets")
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    packaging {
+        resources {
+            excludes += "META-INF/versions/9/OSGI-INF/MANIFEST.MF"
+        }
+    }
+}
+
+def copyWebShellTemplate = tasks.register("copyWebShellTemplate", Copy) {
+    dependsOn(":web-shell:assembleRelease")
+    from("${rootProject.projectDir}/web-shell/build/outputs/apk/release") {
+        include "web-shell-release-unsigned.apk"
+        rename { "web-shell.apk" }
+    }
+    into("${buildDir}/generated/polyforge-assets/template")
+}
+
+tasks.named("preBuild").configure {
+    dependsOn(copyWebShellTemplate)
+}
+
+dependencies {
+    implementation "com.android.tools.build:apksig:8.9.1"
+    implementation "org.bouncycastle:bcprov-jdk18on:1.78.1"
+    implementation "org.bouncycastle:bcpkix-jdk18on:1.78.1"
+    testImplementation "junit:junit:4.13.2"
+}

@@ -1,0 +1,9 @@
+<resources>
+    <style name="Theme.PolyForge" parent="android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:fontFamily">sans</item>
+        <item name="android:windowActionModeOverlay">true</item>
+        <item name="android:colorAccent">#635BFF</item>
+        <item name="android:navigationBarColor">#101027</item>
+        <item name="android:statusBarColor">#101027</item>
+    </style>
+</resources>
